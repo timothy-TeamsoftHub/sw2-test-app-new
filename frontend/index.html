@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>SW² Login</title>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <h1>Welcome to SW²</h1>
+  <form id="loginForm">
+    <input type="email" id="email" placeholder="Email" required />
+    <input type="password" id="password" placeholder="Password" required />
+    <button type="submit">Login</button>
+  </form>
+  <script type="module">
+    import { API_BASE_URL } from './config.js';
+    import './app.js';
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+        });
+        if(res.ok){
+            const data = await res.json();
+            localStorage.setItem('token', data.token);
+            alert('Login successful!');
+            // redirect to dashboard
+        } else {
+            alert('Login failed');
+        }
+    });
+  </script>
+</body>
+</html>
